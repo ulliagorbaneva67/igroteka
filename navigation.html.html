@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Навигация — Ноябрь 2026 | Авторские игры педагогов</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --warning: #f97316;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 25px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 50px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.05);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER ===== */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            padding: 50px 20px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: float 15s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, -30px) rotate(5deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.85);
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .hero .month-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            padding: 10px 28px;
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        /* ===== STATS ===== */
+        .stats-bar {
+            max-width: 1200px;
+            margin: -30px auto 0;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stats-inner {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-xl);
+            display: flex;
+            justify-content: space-around;
+            padding: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 8px 20px;
+        }
+
+        .stat-item .number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .stat-item .label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 4px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+        }
+
+        /* ===== SECTION HEADERS ===== */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .section-header .icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .section-header .count {
+            background: var(--primary);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-left: auto;
+        }
+
+        /* ===== AUTHOR SECTIONS ===== */
+        .author-block {
+            margin-bottom: 50px;
+        }
+
+        .author-block-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+        }
+
+        .author-block-header.my-block {
+            border-left-color: var(--accent);
+            background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+        }
+
+        .author-block-header .author-avatar-lg {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .author-block-header .author-details h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .author-block-header .author-details p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .author-block-header .games-count {
+            margin-left: auto;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .author-block-header.my-block .games-count {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent);
+        }
+
+        /* ===== FILTER TABS ===== */
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            padding: 6px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .filter-tab {
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: transparent;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .filter-tab:hover {
+            background: #f1f5f9;
+            color: var(--text);
+        }
+
+        .filter-tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+        }
+
+        /* ===== GAME CARDS ===== */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .game-card .card-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 200px;
+        }
+
+        .game-card .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .game-card:hover .card-image {
+            transform: scale(1.05);
+        }
+
+        .game-card .badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(8px);
+        }
+
+        .badge.approved {
+            background: rgba(16, 185, 129, 0.9);
+            color: white;
+        }
+
+        .badge.pending {
+            background: rgba(249, 115, 22, 0.9);
+            color: white;
+        }
+
+        .badge.ai-made {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(99, 102, 241, 0.9);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            backdrop-filter: blur(8px);
+        }
+
+        .game-card .card-body {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-card .game-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .game-card .game-description {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        /* Author mini section in card */
+        .card-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: #f8fafc;
+            border-radius: var(--radius-sm);
+            margin-bottom: 14px;
+        }
+
+        .card-author .mini-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.7rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .card-author .author-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .card-author .author-role {
+            font-size: 0.7rem;
+            color: var(--text-light);
+        }
+
+        /* Download button */
+        .download-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 13px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .download-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Multiple files dropdown */
+        .files-section {
+            margin-top: 10px;
+        }
+
+        .files-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 10px;
+            background: #f1f5f9;
+            color: var(--primary);
+            border: 1px dashed var(--primary-light);
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .files-toggle:hover {
+            background: #e2e8f0;
+        }
+
+        .files-list {
+            display: none;
+            margin-top: 8px;
+            padding: 10px;
+            background: #f8fafc;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+
+        .files-list.open {
+            display: block;
+        }
+
+        .files-list a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .files-list a:hover {
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .files-list a::before {
+            content: '📄';
+            font-size: 0.9rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .footer p {
+            margin-bottom: 6px;
+        }
+
+        .footer .heart {
+            color: #ef4444;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-inner {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                padding: 16px;
+            }
+
+            .stat-item {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .stat-item .number {
+                font-size: 1.5rem;
+            }
+
+            .filter-tabs {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding-bottom: 8px;
+            }
+
+            .filter-tab {
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+
+            .author-block-header {
+                flex-wrap: wrap;
+            }
+
+            .author-block-header .games-count {
+                margin-left: 0;
+                margin-top: 8px;
+            }
+        }
+
+        /* Avatar colors */
+        .avatar-purple { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .avatar-blue { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .avatar-green { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+        .avatar-pink { background: linear-gradient(135deg, #fa709a, #fee140); }
+        .avatar-orange { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .avatar-teal { background: linear-gradient(135deg, #0ba360, #3cba92); }
+
+        /* Hidden class for filtering */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Smooth transitions for filtering */
+        .game-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO HEADER -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>🎮 Навигация по играм</h1>
+            <p class="subtitle">Авторские разработки педагогов России</p>
+            <div class="month-badge">📅 Ноябрь 2026</div>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-bar">
+        <div class="stats-inner">
+            <div class="stat-item">
+                <div class="number">6</div>
+                <div class="label">Новых игр</div>
+            </div>
+            <div class="stat-item">
+                <div class="number">3</div>
+                <div class="label">Автора</div>
+            </div>
+            <div class="stat-item">
+                <div class="number">4</div>
+                <div class="label">Апробировано</div>
+            </div>
+            <div class="stat-item">
+                <div class="number">4</div>
+                <div class="label">Создано с ИИ</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <!-- FILTER TABS -->
+        <div class="filter-tabs">
+            <button class="filter-tab active" onclick="filterGames('all')">🎯 Все игры (6)</button>
+            <button class="filter-tab" onclick="filterGames('gorbaneva')">⭐ Мои разработки (4)</button>
+            <button class="filter-tab" onclick="filterGames('grigorieva')">👩‍🏫 Марина Григорьева (1)</button>
+            <button class="filter-tab" onclick="filterGames('zobova')">👩‍🏫 Юлия Зобова (1)</button>
+        </div>
+
+        <!-- ===================== -->
+        <!-- SECTION: МОИ РАЗРАБОТКИ -->
+        <!-- ===================== -->
+        <div class="author-block" data-author="gorbaneva">
+            <div class="author-block-header my-block">
+                <div class="author-avatar-lg avatar-orange">ГЮ</div>
+                <div class="author-details">
+                    <h3>⭐ Мои разработки — Горбанева Юлия Юрьевна</h3>
+                    <p>Методист РЦВиРОДО «Пионер», г. Луганск (ЛНР)</p>
+                </div>
+                <div class="games-count">4 игры</div>
+            </div>
+
+            <div class="games-grid">
+
+                <!-- Game 1: Машук -->
+                <div class="game-card" data-author="gorbaneva">
+                    <div class="card-image-wrapper">
+                        <img src="https://image.qwenlm.ai/generated-images/2a7de918-2a7c-4228-b31c-8dbe03dd5930/_result.png" alt="Карточки Машук" class="card-image">
+                        <span class="badge pending">⏳ Не апробирована</span>
+                        <span class="badge ai-made">🤖 Создано с ИИ</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="game-title">Карточки с предсказанием «Машук»</h3>
+                        <div class="card-author">
+                            <div class="mini-avatar avatar-orange">ГЮ</div>
+                            <div>
+                                <div class="author-name">Горбанева Юлия Юрьевна</div>
+                                <div class="author-role">Методист РЦВиРОДО «Пионер»</div>
+                            </div>
+                        </div>
+                        <p class="game-description">
+                            Эти карточки можно распечатать и подарить коллеге на педсовете, родителям на родительском собрании, участникам форума или смены — тому, кому сейчас особенно нужно доброе слово.
+                        </p>
+                        <a href="https://max.ru/c/-81469248466281/AaIEaqwRNxg" target="_blank" class="download-btn">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V16a2 2 0 01-2 2z"></path>
+                            </svg>
+                            Скачать PDF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Game 2: Непогода -->
+                <div class="game-card" data-author="gorbaneva">
+                    <div class="card-image-wrapper">
+                        <img src="https://image.qwenlm.ai/generated-images/816a726b-1631-41e4-b718-003a12d78ea5/_result.png" alt="Настольная игра Непогода" class="card-image">
+                        <span class="badge approved">✅ Апробирована</span>
+                        <span class="badge ai-made">🤖 Создано с ИИ</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="game-title">Настольная игра «Непогода»</h3>
+                        <div class="card-author">
+                            <div class="mini-avatar avatar-orange">ГЮ</div>
+                            <div>
+                                <div class="author-name">Горбанева Юлия Юрьевна</div>
+                                <div class="author-role">Методист РЦВиРОДО «Пионер»</div>
+                            </div>
+                        </div>
+                        <p class="game-description">
+                            Рабочий инструмент, который в игровой форме учит ребят договариваться, слышать друг друга и брать на себя ответственность за общий результат.
+                        </p>
+                        <a href="https://max.ru/c/-81469248466281/AaIMDzimHMs" target="_blank" class="download-btn">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V16a2 2 0 01-2 2z"></path>
+                            </svg>
+                            Скачать основной файл
+                        </a>
+                        <div class="files-section">
+                            <button class="files-toggle" onclick="toggleFiles(this)">
+                                📂 Ещё 6 файлов игры (показать)
+                            </button>
+                            <div class="files-list">
+                                <a href="https://max.ru/c/-81469248466281/AaIMD1dPZU4" target="_blank">Файл 2 — Компоненты игры</a>
+                                <a href="https://max.ru/c/-81469248466281/AaIMD3wNV_8" target="_blank">Файл 3 — Карточки</a>
+                                <a href="https://max.ru/c/-81469248466281/AaIMD5kTKy0" target="_blank">Файл 4 — Поле игры</a>
+                                <a href="https://max.ru/c/-81469248466281/AaIMD77wKkg" target="_blank">Файл 5 — Правила</a>
+                                <a href="https://max.ru/c/-81469248466281/AaIMD_kmcCE" target="_blank">Файл 6 — Дополнительные материалы</a>
+                                <a href="https://max.ru/c/-81469248466281/AaIMEClcM34" target="_blank">Файл 7 — Бонусные карточки</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game 3: А моя мама -->
+                <div class="game-card" data-author="gorbaneva">
+                    <div class="card-image-wrapper">
+                        <img src="https://image.qwenlm.ai/generated-images/4a4afafb-9ab9-462a-87ef-f7af42691fb0/_result.png" alt="Игра А моя мама такая" class="card-image">
+                        <span class="badge approved">✅ Апробирована</span>
+                        <span class="badge ai-made">🤖 Создано с ИИ</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="game-title">Игра «А моя мама — такая!»</h3>
+                        <p style="font-size: 0.75rem; color: var(--primary); margin-bottom: 10px; font-weight: 500;">🌸 Ко Дню матери</p>
+                        <div class="card-author">
+                            <div class="mini-avatar avatar-orange">ГЮ</div>
+                            <div>
+                                <div class="author-name">Горбанева Юлия Юрьевна</div>
+                                <div class="author-role">Методист РЦВиРОДО «Пионер»</div>
+                            </div>
+                        </div>
+                        <p class="game-description">
+                            Комплект из 80 карточек с вопросами, которые помогают говорить о маме с любовью, юмором и глубиной. Это не просто игра, а настоящий инструмент для сближения.
+                        </p>
+                        <a href="https://max.ru/c/-81469248466281/AaIYbcuBNRE" target="_blank" class="download-btn">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V16a2 2 0 01-2 2z"></path>
+                            </svg>
+                            Скачать PDF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Game 4: Северный ПедСовет -->
+                <div class="game-card" data-author="gorbaneva">
+                    <div class="card-image-wrapper">
+                        <img src="https://image.qwenlm.ai/generated-images/f9c277f0-e6e7-40dc-bc30-d2988307c90f/_result.png" alt="Северный ПедСовет" class="card-image">
+                        <span class="badge pending">⏳ Не апробирована</span>
+                        <span class="badge ai-made">🤖 Создано с ИИ</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="game-title">Северный ПедСовет</h3>
+                        <div class="card-author">
+                            <div class="mini-avatar avatar-orange">ГЮ</div>
+                            <div>
+                                <div class="author-name">Горбанева Юлия Юрьевна</div>
+                                <div class="author-role">Методист РЦВиРОДО «Пионер»</div>
+                            </div>
+                        </div>
+                        <p class="game-description">
+                            Инструмент для живой, неформальной супервизии и профессионального общения. Помогает педагогам обмениваться опытом в тёплой атмосфере.
+                        </p>
+                        <a href="https://max.ru/c/-81469248466281/AaIwUPXPGPU" target="_blank" class="download-btn">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V16a2 2 0 01-2 2z"></path>
+                            </svg>
+                            Скачать PDF
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ===================== -->
+        <!-- SECTION: КОЛЛЕГИ -->
+        <!-- ===================== -->
+        <div class="author-block" data-author="colleagues">
+            <div class="author-block-header">
+                <div class="author-avatar-lg avatar-blue">👥</div>
+                <div class="author-details">
+                    <h3>🤝 Коллеги делятся</h3>
+                    <p>Разработки от других участников нашего сообщества</p>
+                </div>
+                <div class="games-count">2 игры</div>
+            </div>
+
+            <div class="games-grid">
+
+                <!-- Game 5: Гексы Народы России -->
+                <div class="game-card" data-author="grigorieva">
+                    <div class="card-image-wrapper">
+                        <img src="https://image.qwenlm.ai/generated-images/67ba72b5-c101-44de-b381-dbbd82592411/_result.png" alt="Гексы Народы России" class="card-image">
+                        <span class="badge approved">✅ Апробирована</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="game-title">Гексы «Народы России»</h3>
+                        <p style="font-size: 0.75rem; color: var(--primary); margin-bottom: 10px; font-weight: 500;">🇷🇺 Ко Дню народного единства</p>
+                        <div class="card-author">
+                            <div class="mini-avatar avatar-blue">МГ</div>
+                            <div>
+                                <div class="author-name">Марина Григорьева</div>
+                                <div class="author-role">Педагог</div>
+                            </div>
+                        </div>
+                        <p class="game-description">
+                            Карточки перемешиваются, на стол ребята выкладывают народы и начинают собирать «цветочек» из гексов для каждого народа. Познавательная и увлекательная игра!
+                        </p>
+                        <a href="https://max.ru/c/-81469248466281/AaIMPK72H7Q" target="_blank" class="download-btn">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V16a2 2 0 01-2 2z"></path>
+                            </svg>
+                            Скачать основной файл
+                        </a>
+                        <div class="files-section">
+                            <button class="files-toggle" onclick="toggleFiles(this)">
+                                📂 Ещё 1 файл (показать)
+                            </button>
+                            <div class="files-list">
+                                <a href="https://max.ru/c/-81469248466281/AaIMPK9aDEk" target="_blank">Дополнительные материалы</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game 6: Город мастеров -->
+                <div class="game-card" data-author="zobova">
+                    <div class="card-image-wrapper">
+                        <img src="https://image.qwenlm.ai/generated-images/b555f6ff-4176-42d7-b636-72cc3d537ac6/_result.png" alt="Город мастеров" class="card-image">
+                        <span class="badge approved">✅ Апробирована</span>
+                        <span class="badge ai-made">🤖 Создано с ИИ</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="game-title">Игра-профориентация «Город мастеров»</h3>
+                        <div class="card-author">
+                            <div class="mini-avatar avatar-green">ЮЗ</div>
+                            <div>
+                                <div class="author-name">Юлия Зобова</div>
+                                <div class="author-role">Учитель физики и математики, Донецк</div>
+                            </div>
+                        </div>
+                        <p class="game-description">
+                            Город мастеров — это не просто макет из бумаги. Это место, где каждый ребёнок примерил на себя роль архитектора, стратега, дипломата и командного игрока.
+                        </p>
+                        <a href="https://vk.ru/wall30550099_7589" target="_blank" class="download-btn">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                            </svg>
+                            Перейти к публикации ВК
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>© 2026 — Авторские разработки педагогов России</p>
+        <p>Сделано с <span class="heart">❤️</span> для сообщества педагогов</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">Хотите поделиться своей игрой? Присылайте в чат!</p>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Filter games by author
+        function filterGames(author) {
+            // Update active tab
+            document.querySelectorAll('.filter-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const allCards = document.querySelectorAll('.game-card');
+            const allBlocks = document.querySelectorAll('.author-block');
+
+            if (author === 'all') {
+                // Show everything
+                allCards.forEach(card => card.classList.remove('hidden'));
+                allBlocks.forEach(block => block.classList.remove('hidden'));
+            } else if (author === 'gorbaneva') {
+                // Show only Gorbaneva's games
+                allBlocks.forEach(block => {
+                    if (block.dataset.author === 'colleagues') {
+                        block.classList.add('hidden');
+                    } else {
+                        block.classList.remove('hidden');
+                    }
+                });
+                allCards.forEach(card => {
+                    if (card.dataset.author === 'gorbaneva') {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            } else if (author === 'grigorieva') {
+                // Show only Grigorieva's games
+                allBlocks.forEach(block => {
+                    if (block.dataset.author === 'gorbaneva') {
+                        block.classList.add('hidden');
+                    } else {
+                        block.classList.remove('hidden');
+                    }
+                });
+                allCards.forEach(card => {
+                    if (card.dataset.author === 'grigorieva') {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            } else if (author === 'zobova') {
+                // Show only Zobova's games
+                allBlocks.forEach(block => {
+                    if (block.dataset.author === 'gorbaneva') {
+                        block.classList.add('hidden');
+                    } else {
+                        block.classList.remove('hidden');
+                    }
+                });
+                allCards.forEach(card => {
+                    if (card.dataset.author === 'zobova') {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            }
+        }
+
+        // Toggle additional files
+        function toggleFiles(button) {
+            const filesList = button.nextElementSibling;
+            const isOpen = filesList.classList.contains('open');
+
+            if (isOpen) {
+                filesList.classList.remove('open');
+                button.innerHTML = button.innerHTML.replace('скрыть', 'показать');
+            } else {
+                filesList.classList.add('open');
+                button.innerHTML = button.innerHTML.replace('показать', 'скрыть');
+            }
+        }
+    </script>
+</body>
+</html>
